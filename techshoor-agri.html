@@ -8,21 +8,22 @@
 <meta name="description" content="TechShoor Agri is an applied research group in Karachi studying how satellites and AI can help Pakistan's farmers - reading crop vigour, water stress, floods and rivers from orbit, and answering in plain language." />
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBjMjQxOCIvPjxwYXRoIGQ9Ik03IDI1QzcgMTQgMTQgNyAyNSA3YzAgMTEtNyAxOC0xOCAxOFoiIGZpbGw9IiNiZmYyNGEiLz48cGF0aCBkPSJNOS42IDIyLjRjNC0uNyA3LjMtNCA4LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBjMjQxOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" />
 <meta name="theme-color" content="#0c2418" />
-<!-- Social share (set og:url to your live domain; add an absolute og:image URL when you have a cover image) -->
+<!-- Social share: 1200x630 JPG on the media CDN (absolute URL, as crawlers require) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TechShoor Agri" />
 <meta property="og:title" content="TechShoor Agri - Applied Research in Satellite Imagery &amp; Agricultural AI" />
 <meta property="og:description" content="Applied research on reading farms from orbit: crop vigour, water stress and floods, answered in plain language. Watch the films." />
 <meta property="og:url" content="https://techshoor.com/" />
-<meta property="og:image" content="https://techshoor.com/image.png" />
-<meta property="og:image:width" content="1472" />
-<meta property="og:image:height" content="840" />
+<meta property="og:image" content="https://d1200k12yem3im.cloudfront.net/media/v1/og/techshoor-og.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Satellite view of farmland, read from orbit" />
 <link rel="canonical" href="https://techshoor.com/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="TechShoor Agri - Applied Research in Satellite Imagery &amp; Agricultural AI" />
 <meta name="twitter:description" content="Researching how AI reads the land: crop vigour, water stress and floods seen from orbit, answered in plain language." />
-<meta name="twitter:image" content="https://techshoor.com/image.png" />
+<meta name="twitter:image" content="https://d1200k12yem3im.cloudfront.net/media/v1/og/techshoor-og.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,7 +73,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <!-- Media CDN: every media URL uses d1200k12yem3im.cloudfront.net so one sed swaps in the CloudFront domain -->
 <link rel="preconnect" href="https://d1200k12yem3im.cloudfront.net" crossorigin />
-<link rel="preload" as="image" href="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp" type="image/webp" fetchpriority="high" crossorigin />
+<!-- hero poster: phones (<700px) get the 854 poster, wider screens the 1280 one. imagesrcset + media keeps
+     the choice identical to the poster the script gives the hero video (by width, not by DPR), so it is fetched once -->
+<link rel="preload" as="image" href="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop-854.webp" imagesrcset="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop-854.webp 854w" imagesizes="100vw" media="(max-width: 699px)" type="image/webp" fetchpriority="high" crossorigin />
+<link rel="preload" as="image" href="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp" imagesrcset="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp 1280w" imagesizes="50vw" media="(min-width: 700px)" type="image/webp" fetchpriority="high" crossorigin />
 <style>
   /* ============ TOKENS ============ */
   :root{
@@ -808,6 +812,18 @@
   .film-modal .eyebrow{color:var(--lime)}
   .film-modal .eyebrow::before{background:var(--lime)}
   .film-modal :focus-visible{outline-color:var(--lime)}
+  /* portrait phones: the 9:16 cut fills the height; compact title row, close button stays top-right under the thumb */
+  .film-modal.vertical{padding:max(.5rem,env(safe-area-inset-top)) .5rem max(.5rem,env(safe-area-inset-bottom))}
+  .film-modal.vertical .fm-panel{width:auto;max-width:100%;padding:.55rem .6rem .65rem}
+  .film-modal.vertical .fm-head{align-items:center;gap:.6rem;margin-bottom:.55rem;padding-left:.25rem}
+  .film-modal.vertical .fm-head h2{font-size:1.15rem;margin-top:.15rem}
+  .film-modal.vertical .eyebrow{font-size:.62rem}
+  .film-modal.vertical .fm-close{width:48px;height:48px}
+  .film-modal.vertical .fm-frame{width:fit-content;margin-inline:auto}
+  .film-modal.vertical .fm-frame video{aspect-ratio:9/16;width:auto;max-width:none;max-height:none;
+    height:min(calc(100vh - 7.4rem),calc((100vw - 2.3rem) * 16 / 9));
+    height:min(calc(100dvh - 7.4rem),calc((100vw - 2.3rem) * 16 / 9))}
+  .film-modal.vertical .fm-desc{display:none}
   @media (max-width:1024px){
     .film-grid{grid-template-columns:1fr 1fr}
     .film-grid .film:first-child{grid-column:1/-1}
@@ -859,6 +875,25 @@
     .brand{font-size:1.22rem}
     .brand .mark{width:33px;height:33px;border-radius:10px}
     .brand .mark svg{width:19px;height:19px}
+  }
+  /* phones: the film is the lead action and the moving visual sits right under the headline.
+     .hero-copy dissolves into the hero grid so its children and the scope can be re-ordered. */
+  @media (max-width:699px){
+    .hero .wrap{gap:0}
+    .hero-copy{display:contents}
+    .hero-copy > *{order:2;min-width:0}
+    .hero-copy > .eyebrow,.hero-copy > h1,.hero-copy > .tag{order:0}
+    .hero-copy > .eyebrow,.hero-copy > .now-building{justify-self:start}
+    .hero-copy > .tag{margin-bottom:0}
+    .scope{order:1;margin:1.4rem 0 1.7rem}
+    .hero-copy > .lead{margin-bottom:1.3rem}
+    .hero-actions .btn-film{order:-1;width:100%;justify-content:center;
+      background:var(--lime);color:var(--ink);border-color:var(--lime);box-shadow:0 10px 24px -12px rgba(155,211,47,.7)}
+    .hero-actions .btn-film .pglyph{color:var(--ink)}
+    .hero-actions .btn:not(.btn-ghost){background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+    .hero-actions .btn:not(.btn-ghost)::after{display:none}
+    /* keep the floating chips inside the screen on narrow phones */
+    .chip.c1{left:-2%}.chip.c2{right:-2%}.chip.c3{left:-1%}
   }
   @media (max-width:400px){
     .m-grid,.steps{grid-template-columns:1fr}
@@ -974,10 +1009,13 @@
           <div class="scene-wrap">
             <!-- sources carry data-src: the script picks the right file (or none, for the still fallback) before anything loads -->
             <video class="scene" id="heroVideo" autoplay muted loop playsinline preload="metadata" disablepictureinpicture
-                   poster="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp" crossorigin="anonymous" width="1280" height="720" aria-hidden="true">
+                   data-poster="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp" data-poster-sm="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop-854.webp" crossorigin="anonymous" width="1280" height="720" aria-hidden="true">
               <source data-src="https://d1200k12yem3im.cloudfront.net/media/v1/hero/act-loop-1280.webm" type='video/webm; codecs="av01.0.05M.08"' />
               <source data-src="https://d1200k12yem3im.cloudfront.net/media/v1/hero/act-loop-1280.mp4" data-src-sm="https://d1200k12yem3im.cloudfront.net/media/v1/hero/act-loop-854.mp4" type="video/mp4" />
             </video>
+            <!-- pick the poster now (same width rule as the preload in <head>) so only one poster is ever fetched -->
+            <script>(function(v){v.poster=v.getAttribute(window.innerWidth<700?"data-poster-sm":"data-poster");})(document.getElementById("heroVideo"));</script>
+            <noscript><style>#heroVideo{background:url(https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-loop.webp) center/cover}</style></noscript>
             <div class="scan" aria-hidden="true"></div>
           </div>
           <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1007,10 +1045,11 @@
           <p class="lead">Three short films on how light from orbit becomes a plain answer in the field.</p>
         </div>
       </div>
+      <!-- card posters: sizes under 700px is a deliberate under-statement so phones (DPR 2-3) take the 640 file, not the 1920 one -->
       <div class="film-grid">
         <button class="film reveal" style="--d:0s" type="button" data-film="act" aria-haspopup="dialog" aria-label="Play film: From orbit to field, 1 minute 15 seconds">
           <span class="film-media">
-            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
+            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act.webp" srcset="https://d1200k12yem3im.cloudfront.net/media/v1/posters/act-640.webp 640w, https://d1200k12yem3im.cloudfront.net/media/v1/posters/act.webp 1920w" sizes="(max-width: 699px) 200px, (max-width: 1024px) 50vw, 420px" width="1920" height="1080" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
             <span class="dur" aria-hidden="true">1:15</span>
             <span class="film-tag" aria-hidden="true">Narrated · CC</span>
@@ -1022,7 +1061,7 @@
         </button>
         <button class="film reveal" style="--d:.08s" type="button" data-film="planet" aria-haspopup="dialog" aria-label="Play film: Karachi at 3 metres, 1 minute 45 seconds">
           <span class="film-media">
-            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/planet.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
+            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/planet.webp" srcset="https://d1200k12yem3im.cloudfront.net/media/v1/posters/planet-640.webp 640w, https://d1200k12yem3im.cloudfront.net/media/v1/posters/planet.webp 1920w" sizes="(max-width: 699px) 200px, (max-width: 1024px) 50vw, 420px" width="1920" height="1080" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
             <span class="dur" aria-hidden="true">1:45</span>
             <span class="film-tag" aria-hidden="true">Narrated · CC</span>
@@ -1034,7 +1073,7 @@
         </button>
         <button class="film reveal" style="--d:.16s" type="button" data-film="capabilities" aria-haspopup="dialog" aria-label="Play film: What becomes possible, 1 minute">
           <span class="film-media">
-            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/capabilities.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
+            <img src="https://d1200k12yem3im.cloudfront.net/media/v1/posters/capabilities.webp" srcset="https://d1200k12yem3im.cloudfront.net/media/v1/posters/capabilities-640.webp 640w, https://d1200k12yem3im.cloudfront.net/media/v1/posters/capabilities.webp 1920w" sizes="(max-width: 699px) 200px, (max-width: 1024px) 50vw, 420px" width="1920" height="1080" loading="lazy" decoding="async" alt="" onerror="this.classList.add('is-broken')" />
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
             <span class="dur" aria-hidden="true">1:00</span>
             <span class="film-tag" aria-hidden="true">Music only</span>
@@ -1751,9 +1790,11 @@
   var MEDIA = "https://d1200k12yem3im.cloudfront.net/media/v1/";
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var saveData = !!(conn && conn.saveData);
+  var slowNet = !!(conn && /^(slow-2g|2g)$/.test(conn.effectiveType || ""));
   var filmOpen = false;
 
-  /* hero loop - poster only for reduced motion, Save-Data and very small screens */
+  /* hero loop - poster only for reduced motion, Save-Data and 2G. Phones (<700px) get the 854 H.264
+     loop, started only after load + idle so it never competes with the first screen. */
   var heroVid = document.getElementById("heroVideo"), heroLive = false, heroSeen = true;
   function heroSync(){
     if(!heroLive) return;
@@ -1764,7 +1805,7 @@
   }
   if(heroVid){
     var heroSources = $$("source", heroVid);
-    if(reduce || saveData || window.innerWidth < 480){
+    if(reduce || saveData || slowNet){
       heroVid.removeAttribute("autoplay");
       heroVid.autoplay = false;
       heroVid.preload = "none";
@@ -1777,15 +1818,30 @@
         else { el.src = el.getAttribute("data-src"); }
       });
       heroVid.muted = true;
-      heroLive = true;
-      heroVid.load();
+      if(small){                                /* nothing fetches until load() below */
+        heroVid.removeAttribute("autoplay"); heroVid.autoplay = false; heroVid.preload = "none";
+      }
+      var heroStart = function(){
+        if(small){ heroVid.preload = "metadata"; }   /* heroSync() plays it only while it is on screen */
+        heroLive = true;
+        heroVid.load();
+        heroSync();
+      };
       if("IntersectionObserver" in window && scope){
         new IntersectionObserver(function(entries){
           heroSeen = entries[0].isIntersecting; heroSync();
         }, {threshold:0}).observe(scope);
       }
       doc.addEventListener("visibilitychange", heroSync);
-      heroSync();
+      if(!small){ heroStart(); }
+      else {
+        var heroIdle = function(){
+          if(window.requestIdleCallback) requestIdleCallback(heroStart, {timeout:2500});
+          else setTimeout(heroStart, 600);
+        };
+        if(doc.readyState === "complete") heroIdle();
+        else window.addEventListener("load", heroIdle, {once:true});
+      }
     }
   }
 
@@ -1811,12 +1867,16 @@
     clearTimeout(fmTimer);
     fmOpener = opener || doc.activeElement;
     var low = saveData || window.innerWidth < 900;
+    /* portrait phones get the 720x1280 cut (captions burned in, so no track). Chosen once per
+       open: rotating while it plays keeps the same file rather than restarting the film. */
+    var vertical = window.innerWidth < 700 && window.matchMedia("(orientation: portrait)").matches;
     fmTitle.textContent = f.title;
     fmMeta.textContent = "Film · " + f.dur + " · " + f.kind;
     fmDesc.textContent = f.desc;
-    fmVideo.poster = MEDIA + "posters/" + key + ".webp";
-    fmVideo.src = MEDIA + "films/" + key + "-" + (low ? "720" : "1080") + ".mp4";
-    if(f.vtt){
+    fm.classList.toggle("vertical", vertical);
+    fmVideo.poster = MEDIA + "posters/" + key + (vertical ? "-9x16" : "") + ".webp";
+    fmVideo.src = MEDIA + "films/" + key + "-" + (vertical ? "9x16" : (low ? "720" : "1080")) + ".mp4";
+    if(f.vtt && !vertical){
       var tr = doc.createElement("track");
       tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = MEDIA + f.vtt;
       fmVideo.appendChild(tr);
@@ -1845,7 +1905,7 @@
     fmInert.forEach(function(el){ el.inert = false; }); fmInert = [];
     body.classList.remove("film-open");
     filmOpen = false; heroSync();
-    fmTimer = setTimeout(function(){ fm.hidden = true; }, reduce ? 0 : 450);
+    fmTimer = setTimeout(function(){ fm.hidden = true; fm.classList.remove("vertical"); }, reduce ? 0 : 450);
     if(fmOpener && fmOpener.focus) fmOpener.focus({preventScroll:true});
     fmOpener = null;
   }
